@@ -230,7 +230,9 @@ test("worktree helper reports an invalid base and leaves a clean repo alone", t 
   const d = temp(t), helper = join(root,"skills/jstack-mode/scripts/worktree-audit.sh");
   command("git", ["init","-q",d]);
   command("git", ["-C",d,"-c","user.name=Fixture","-c","user.email=test@example.invalid","-c","commit.gpgsign=false","-c","core.hooksPath=/dev/null","commit","--allow-empty","-qm","base"]);
-  const env = { ...process.env, HOME:d, PATH:"/usr/bin:/bin" };
+  // On Linux, gh can create ~/.local/state/gh/device-id during the PR lookup.
+  // Keep CLI state outside the worktree whose cleanliness we are testing.
+  const env = { ...process.env, HOME:temp(t), PATH:"/usr/bin:/bin" };
   const invalid = spawnSync(helper,["-b","unknown",d],{env,encoding:"utf8"});
   assert.equal(invalid.status,1);
   assert.match(invalid.stderr,/base ref not found/);

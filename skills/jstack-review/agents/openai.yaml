@@ -1,0 +1,5 @@
+interface:
+  display_name: "jstack Review"
+  short_description: "Check a diff against project standards and the spec"
+policy:
+  allow_implicit_invocation: false

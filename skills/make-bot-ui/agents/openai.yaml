@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make a Bot UI"
+policy:
+  allow_implicit_invocation: false

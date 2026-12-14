@@ -1,0 +1,20 @@
+{
+  "name": "jstack",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent-agnostic engineering skills with first-class support for Codex and Claude Code",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "node scripts/check-frontmatter.mjs && node scripts/validate.mjs",
+    "test": "npm run check && node --test tests/*.test.mjs",
+    "test:statechart": "node --disable-warning=ExperimentalWarning --test skills/statechart/scripts/test/*.test.ts",
+    "test:watch": "cd skills/jstack-mode/scripts && bun install --frozen-lockfile --ignore-scripts && bun test watch-pr && bun run typecheck"
+  },
+  "devDependencies": {
+    "fast-check": "4.5.3",
+    "yaml": "2.9.1"
+  }
+}

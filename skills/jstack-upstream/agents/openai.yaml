@@ -1,0 +1,5 @@
+interface:
+  display_name: "jstack Upstream"
+  short_description: "Check and review upstream changes on demand"
+policy:
+  allow_implicit_invocation: false

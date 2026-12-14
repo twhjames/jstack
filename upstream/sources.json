@@ -1,0 +1,30 @@
+{
+  "pstack": {
+    "repo": "cursor/plugins",
+    "branch": "main",
+    "imported": "c6a1d764ee9eb0308ee099e17c04e566c76128b9",
+    "reviewed": "c6a1d764ee9eb0308ee099e17c04e566c76128b9",
+    "scope": [
+      "pstack",
+      ".claude-plugin/marketplace.json",
+      ".cursor-plugin/marketplace.json",
+      ".github/workflows/validate-plugins.yml",
+      "scripts/check-pstack-docs.mjs",
+      "scripts/generate-pstack-harness-trees.mjs",
+      "scripts/validate-plugins.mjs",
+      "schemas/plugin.schema.json",
+      "schemas/marketplace.schema.json",
+      "harness/pstack",
+      "cursor-team-kit/skills/deslop",
+      "cursor-team-kit/skills/control-ui",
+      "cursor-team-kit/skills/control-cli"
+    ]
+  },
+  "matt": {
+    "repo": "mattpocock/skills",
+    "branch": "main",
+    "imported": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+    "reviewed": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+    "scope": []
+  }
+}

@@ -1,0 +1,3 @@
+source	revision	decision	scope	rationale
+pstack	c6a1d764ee9eb0308ee099e17c04e566c76128b9	adapt	initial import	See upstream/inventory.md for routes, compatibility and exclusions.
+matt	8497ce434abe59d36dc159ef47d46b4f84912c4f	adapt	initial import	See upstream/inventory.md for consolidated flows and optional skills.

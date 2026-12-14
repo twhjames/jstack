@@ -1,0 +1,4 @@
+interface:
+  display_name: "Principle Test Behavior Not Implementation"
+policy:
+  allow_implicit_invocation: false

@@ -18,3 +18,24 @@ jobs:
       - run: npm run test:statechart
       - uses: oven-sh/setup-bun@v2
       - run: npm run test:watch
+      - run: npm run test:docs
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'twhjames/jstack'
+        with:
+          path: dist
+  deploy:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'twhjames/jstack'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - name: Publish documentation
+        id: deployment
+        uses: actions/deploy-pages@v5

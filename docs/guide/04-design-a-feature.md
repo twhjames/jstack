@@ -42,4 +42,23 @@ Suppose the team honors the original quote until 10:10, with expiry exclusive.
 
 Use [to-spec](../../skills/to-spec/SKILL.md) for a shared contract. Use [to-tickets](../../skills/to-tickets/SKILL.md) when you need separate deliverables. A small, settled change can go straight to [TDD](../../skills/tdd/SKILL.md).
 
+## Build the feature
+
+If the ticket already settles the rule, start here. Give [the Feature playbook](../../skills/jstack-mode/playbooks/feature.md) a user journey and the outcomes that matter.
+
+**Codex** `$jstack-mode`　·　**Claude Code** `/jstack-mode`
+
+```text
+Honor a 275-cent quote until 10:10 even if the account upgrades
+at 10:05 and now qualifies for a 225-cent rate. Show the expiry
+in checkout and enforce it on the server.
+
+In separate test orders, verify one 275-cent charge at 10:08
+and no charge at 10:10. Offer a fresh 225-cent quote on expiry.
+Use the project's test clock and payment sandbox. If either is
+missing, report the gap. Keep changes local.
+```
+
+For an open design question, use the [Prototype playbook](../../skills/jstack-mode/playbooks/prototype.md) first. Compare two ways to show expiry on a narrow screen. Can a customer tell which price applies and how to request a new quote? Bring the chosen behavior into the feature and [verify it end to end](06-verify-a-change.md#end-to-end-checks).
+
 [← 03 · Understand the code](03-understand-the-code.md)　·　[05 · Fix a bug →](05-fix-a-bug.md)

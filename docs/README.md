@@ -12,12 +12,12 @@ jstack is agent-agnostic, with first-class support for both agents and optional 
 
 | Guide | What you’ll do |
 | --- | --- |
-| [01 · First run](guide/01-first-run.md) | Install for one agent or both and check the first answer. |
+| [01 · First run](guide/01-first-run.md) | Set up one agent or both and decide which tools belong in each project. |
 | [02 · Choose a workflow](guide/02-choose-a-workflow.md) | Decide between the router, a single skill and an ordinary prompt. |
 | [03 · Understand the code](guide/03-understand-the-code.md) | Trace a price to the line that calculates it. Find the decision behind it. |
-| [04 · Design a feature](guide/04-design-a-feature.md) | Decide what happens when a tariff changes after a quote. |
+| [04 · Design a feature](guide/04-design-a-feature.md) | Follow a quote from a pricing decision to a working checkout. |
 | [05 · Fix a bug](guide/05-fix-a-bug.md) | Make the boundary failure repeatable and fix it. |
-| [06 · Verify a change](guide/06-verify-a-change.md) | Run the actual CLI and keep the check for next time. |
+| [06 · Verify a change](guide/06-verify-a-change.md) | Catch a real defect and choose which user journeys to test end to end. |
 | [07 · Review and ship](guide/07-review-and-ship.md) | Check requirements, reproduce a finding and prepare a PR. |
 | [08 · Run autonomously](guide/08-run-autonomously.md) | Set a time limit and leave a handoff. |
 | [09 · Improve the stack](guide/09-improve-the-stack.md) | Turn a recurring mistake into a check. |

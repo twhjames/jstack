@@ -97,7 +97,17 @@ The [principle index](../../skills/jstack-mode/references/principles.md) lists 2
 
 ## Optional tools
 
-These tools are specific to the workflows that use them.
+Start with the project's existing tools. jstack's installer links skills. Each application manages its own dependencies.
+
+| Goal | Start with | Add when needed |
+| --- | --- | --- |
+| Choose a layout | Use the [Prototype playbook](playbooks.md) to compare designs with real content. | For recurring design critique, try [Impeccable](https://impeccable.style/docs) in one project. Keep its design decisions with the product. |
+| Explore a web flow | Use [Codex browser access](https://developers.openai.com/codex/app/browser) or [Claude Code with Chrome](https://code.claude.com/docs/en/chrome) when available. | [Playwright CLI](https://github.com/microsoft/playwright-cli) gives an agent a scriptable browser. Its skill is optional. |
+| Protect a release | Run the application's existing tests. | For a new web suite, [Playwright Test](https://playwright.dev/docs/intro) provides assertions and a runner for local and CI use. It works without the separate agent CLI or skill. |
+
+These add-ons are independent of jstack. For an example of what to assert, see [End-to-end checks](../guide/06-verify-a-change.md#end-to-end-checks).
+
+### Tools for specific workflows
 
 - **Statechart** can use mise to obtain toolchains. To supply your own, set `TLA2TOOLS` to the absolute path of the TLC jar with Java 11+ on PATH, or `LEAN_SYSROOT` to a Lean 4.34.1 installation. Check downloads and run only trusted models, views and projects.
 - **GitHub PR watcher** uses Bun, a frozen lockfile and authenticated `gh`. First use installs dependencies in the checkout. GitLab tracker templates use `glab`.

@@ -11,6 +11,8 @@ I switch between [Codex](docs/harness/Codex.md) and [Claude Code](docs/harness/C
 - **Give the router a goal.** Tell [jstack-mode](docs/guide/02-choose-a-workflow.md) what should happen and how to check it. It chooses the steps and brings in skills as needed.
 - **Call one skill.** Use [architect](skills/architect/SKILL.md) to stop at a design, [tdd](skills/tdd/SKILL.md) to build from a failing test, or [jstack-help](skills/jstack-help/SKILL.md) to find the right command.
 
+For a new feature, [follow a shipping quote through checkout](docs/guide/04-design-a-feature.md#build-the-feature) and [prove the test catches a pricing mistake](docs/guide/06-verify-a-change.md#prove-the-test-can-fail).
+
 [Copy a prompt](docs/guide/10-recipes-and-pitfalls.md) for your agent. For a review, use [jstack-review](docs/guide/07-review-and-ship.md) to compare a change with the request and project standards. Claude Code’s built-in `/code-review` stays available for correctness bugs.
 
 ## Make it yours

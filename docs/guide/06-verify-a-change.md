@@ -2,14 +2,61 @@
 
 [Guide home](../README.md)　/　**Chapter 06 of 10**
 
-Start with the claim you plan to make. Then decide what evidence could disprove it.
+Start with the claim you plan to make. **What could go wrong while your test still passes?**
 
-| Claim | Strong evidence | Remaining limit |
+## Prove the test can fail
+
+In [Parcels](05-fix-a-bug.md), a 500 g shipment costs 275 cents. Calling the same pricing helper to predict the CLI output creates a tautological test of the price. Both sides can agree on the wrong answer.
+
+Save this as `check_fees.py` beside [the original program](05-fix-a-bug.md#reproduce-the-example). Run `python3 check_fees.py` from that directory before and after the fix. The expected prices come from the tariff.
+
+```python
+import subprocess
+import sys
+
+for grams, cents in [(499, 275), (500, 275), (501, 550), (1000, 550)]:
+    got = subprocess.check_output(
+        [sys.executable, "fees.py", str(grams)], text=True
+    ).strip()
+    if got != str(cents):
+        raise AssertionError(f"{grams} g: expected {cents}, got {got}")
+```
+
+Apply [Test Behavior, Not Implementation](../../skills/principle-test-behavior-not-implementation/SKILL.md) in two directions.
+
+1. **Break the behavior.** Run the same check on the original bug or introduce a small fault in a disposable copy. At 500 g it should report 550 instead of 275. A missing executable or login failure tells you nothing about the price.
+2. **Keep the behavior.** Rename the private helper or change how it rounds. The same check should still pass if the customer pays the same amount.
+
+See [TDD pitfalls](../../skills/tdd/feature.md#anti-patterns) for circular expectations and mocks that drift from the real service.
+
+## Choose the check
+
+Use the smallest check that can disprove your claim. Exercise the delivered product for claims about the whole journey.
+
+| Claim | What to exercise | What to observe |
 | --- | --- | --- |
-| The CLI charges the correct amount. | Run the delivered command at and around each boundary. Inspect exit code, stdout and stderr. | This covers the inputs you ran. |
-| The feature meets its contract. | Trace each acceptance case to observed behavior and review the diff against the spec. | Missing requirements remain unresolved. |
-| A retry cannot duplicate a charge. | Inject a timeout after the simulated side effect but before saving the receipt. Inspect the side-effect count after retry. | Real provider guarantees require separate confirmation. |
-| The change is faster. | Compare equivalent work against the baseline with repeat runs. Check correctness and explain the limiting factor. | A microbenchmark may miss the user-visible path. |
+| A portfolio links to the right destination | Follow a project link by keyboard and on a touch screen | Check the exact approved URL. Cover a live site, a repository-only project and a project with neither link. |
+| A preference survives a restart | Save through the API, restart the service and read through a fresh client | The same account sees the new value. Another account keeps its own value. |
+| A desktop app saves a document | Save, quit the packaged app, relaunch and reopen the file | The edits survive. A browser preview alone cannot establish this. |
+| A mobile app resumes an upload | Interrupt and resume the app on the target simulator or device | One completed upload appears. Record the OS and device used. A resized browser covers mobile web only. |
+| A change is faster | Compare the same journey, input and environment before and after | Report repeated measurements and check that the result stays correct. |
+
+## End-to-end checks
+
+Explore the flow in your agent's browser when available. If a regression would block a release, keep a repeatable check in the app's test suite. [Choose a runner](../reference/skills.md#optional-tools) only if the project needs one.
+
+For the [quote feature](04-design-a-feature.md#build-the-feature), use separate orders, a controlled server clock and a payment sandbox.
+
+| Attempt | Customer sees | Independent check |
+| --- | --- | --- |
+| 10:08, before expiry | A receipt for 275 cents | Look up that order in the sandbox. Exactly one charge of 275 cents exists. |
+| 10:10, at expiry | A fresh offer of 225 cents | Once processing finishes, the expired order has zero charges. |
+
+The first case proves the lookup can see a charge. For asynchronous processing, wait for the order to reach a final state. A timeout leaves the result open. A stubbed payment response only covers the app's handling of that response.
+
+In an isolated copy, allow checkout at exactly 10:10. The second case should catch the unwanted charge. Restore the rule and rerun both cases. Keep the full matrix of prices and times in fast pricing tests.
+
+**Before release**, run critical journeys against a clean test environment. Isolate test accounts and orders, keep redacted failure evidence and investigate flaky retries. **After deployment**, use approved, non-destructive smoke checks such as opening a public project page. Keep fault injection, test charges and destructive resets out of production.
 
 ## Make the check reusable
 
@@ -22,6 +69,8 @@ weight boundaries. Keep application code unchanged.
 ```
 
 In the Parcels trial the generated driver ran seven cases. The old CLI failed at 500 and 1,000 g. The corrected CLI passed all seven. A known failure establishes that the verifier can catch this defect. Keep that verifier in the application repository and use [maintenance](../../skills/maintain-verification-skill/SKILL.md) when the product changes.
+
+If both agents already know how to run a reliable project command, keep using it. Add a verifier when the startup steps, test data or user journeys need explaining. Keep one implementation behind both agents' instructions.
 
 ## When ordering matters
 

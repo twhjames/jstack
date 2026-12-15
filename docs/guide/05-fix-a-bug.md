@@ -4,13 +4,28 @@
 
 A shipping CLI charges **275 cents per started 500 g**. Someone reports a doubled charge at exactly 500 g. This example uses the disposable Parcels project from the [validation record](../../tests/validation.md).
 
+## Reproduce the example
+
+Save the original program as `fees.py` in an empty directory. Run `python3 fees.py 500` there. Keep this version for the [regression check](06-verify-a-change.md#prove-the-test-can-fail).
+
+```python
+import sys
+
+def quote(grams: int) -> int:
+    return (grams // 500 + 1) * 275
+
+if __name__ == "__main__":
+    print(quote(int(sys.argv[1])))
+```
+
 ## Start with the user's command
 
 **Codex** `$jstack-mode`　·　**Claude Code** `/jstack-mode`
 
 ```text
-The shipping CLI overcharges at exactly 500 g. Reproduce the
-problem, fix it and cover the regression. Keep the change local.
+The CLI charges 275 cents per started 500 g for positive whole
+grams. It overcharges at exactly 500 g. Reproduce the problem,
+fix it and cover the regression. Keep the change local.
 ```
 
 The [bug-fix playbook](../../skills/jstack-mode/playbooks/bug-fix.md) starts on the affected surface. In this example, `python3 fees.py 500` printed `550`. The documented rule predicts `275`.

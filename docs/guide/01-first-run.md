@@ -40,6 +40,16 @@ The [installer](../../scripts/install.mjs) creates links back to the jstack dire
 
 **Only want the router?** Omit `--all`. You can still ask `jstack-mode` to use a specialist by name.
 
+### What belongs where
+
+| Scope | Set it up here |
+| --- | --- |
+| Each laptop | Keep a local checkout of jstack. For personal use with both agents, use **Both** above with `"$HOME"`. Repeat on a new machine because the links point to local paths. |
+| Each application | Keep test dependencies, lockfiles, fixtures and verification commands in the application repository. Let Codex, Claude Code and CI run the same checks. |
+| A particular task | Enable the browser, simulator or optional design tool the task needs. First check what the project already uses. |
+
+You can start a feature without installing a browser skill. See [optional tools](../reference/skills.md#optional-tools) and [how to choose a check](06-verify-a-change.md#choose-the-check).
+
 ## 2. Check one answer
 
 Open a new agent session in the target project. Choose the command for your agent and add the prompt below. Cursor uses the same prefix as linked Claude Code.

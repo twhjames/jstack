@@ -4,7 +4,7 @@
 
 jstack is agent-agnostic, with first-class support for both agents and optional support for Cursor. Start with **01** to install, or jump to **02** if you’re ready to choose a workflow.
 
-**[First run →](guide/01-first-run.md)**　·　[Choose a workflow](guide/02-choose-a-workflow.md)　·　[Copy a prompt](guide/10-recipes-and-pitfalls.md)
+**[First run →](guide/01-first-run.md)**　·　[Choose a workflow](guide/02-choose-a-workflow.md)　·　[Copy a prompt](guide/10-recipes-and-pitfalls.md)　·　[Search the docs](https://twhjames.github.io/jstack/)
 
 ---
 
@@ -25,7 +25,7 @@ jstack is agent-agnostic, with first-class support for both agents and optional 
 
 ## Try one task
 
-A customer says the shipping calculator charges twice the rate at exactly 500 g. Choose your agent’s command and add the prompt below.
+A customer says the shipping calculator charges twice the rate at exactly 500 g. Send the prompt with your agent’s command at the start.
 
 **Codex** `$jstack-mode`　·　**Claude Code** `/jstack-mode`
 

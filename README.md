@@ -4,7 +4,7 @@
 
 I switch between [Codex](docs/harness/Codex.md) and [Claude Code](docs/harness/Claude-Code.md), so I wanted the same skills and playbooks in both. jstack is agent-agnostic, with first-class support for both and optional support for [Cursor](docs/harness/Cursor.md).
 
-**[Start here →](docs/guide/01-first-run.md)** · [How-to guides](docs/README.md) · [Skills](docs/reference/skills.md) · [Playbooks](docs/reference/playbooks.md) · [Updates and removal](docs/reference/updates-and-removal.md)
+**[Documentation →](https://twhjames.github.io/jstack/)** · [First run](docs/guide/01-first-run.md) · [How-to guides](docs/README.md) · [Skills](docs/reference/skills.md) · [Playbooks](docs/reference/playbooks.md) · [Updates and removal](docs/reference/updates-and-removal.md)
 
 ## Choose how to work
 

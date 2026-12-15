@@ -307,30 +307,3 @@ test("three-way report keeps local and upstream edits distinct, including absent
   assert.match(compare(temp(t),"new",null,null,side("new")),/\+new/);
   assert.match(compare(temp(t),"removed",side("gone"),null,null),/-gone/);
 });
-
-test("wiki export links pages to each other and skills to the requested revision", t => {
-  const dir = join(temp(t), "wiki");
-  const args = [join(root, "scripts/wiki.mjs"), "example/jstack", dir, "v1"];
-  command(process.execPath, args);
-  const read = name => readFileSync(join(dir, name + ".md"), "utf8");
-  const sidebar = read("_Sidebar");
-  for (const file of readdirSync(dir).filter(name => !name.startsWith("_"))) {
-    assert(sidebar.includes("/wiki/" + file.slice(0, -3) + ")"), file);
-  }
-  assert(read("Home").includes("https://github.com/example/jstack/wiki/First-run"));
-  assert(read("Home").includes("https://github.com/example/jstack/wiki/Review-upstream-changes"));
-  assert(read("Home").includes("https://github.com/example/jstack/blob/v1/upstream/inventory.md"));
-  assert(read("Home").includes("https://github.com/example/jstack/blob/v1/tests/validation.md"));
-  const chapters = text => [...text.matchAll(/\[(\d\d · [^\]]+)\]\(([^)]+)\)/g)].map(m => m[0]);
-  assert.deepEqual(chapters(sidebar), chapters(read("Home")));
-  assert.equal(chapters(sidebar).length, readdirSync(join(root, "docs/guide")).filter(file => file.endsWith(".md")).length);
-  const routing = read("Choose-a-workflow");
-  assert(routing.includes("Chapter 02 of 10"));
-  assert.match(routing, /```mermaid\nflowchart TB[\s\S]+?\n```/);
-  assert(routing.includes("/wiki/Understand-the-code"));
-  assert(read("Skills").includes("https://github.com/example/jstack/blob/v1/skills/tdd/SKILL.md"));
-  assert(read("Review-and-ship").includes("https://github.com/example/jstack/blob/v1/skills/jstack-review/SKILL.md"));
-  assert(read("Review-and-ship").includes("https://code.claude.com/docs/en/code-review-local"));
-  assert(read("_Footer").includes("/wiki/Home"));
-  assert.throws(() => command(process.execPath, args), /EEXIST/);
-});

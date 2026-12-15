@@ -8,7 +8,12 @@ The installer supports Codex, Claude Code and Cursor. For other coding agents, s
 
 ## 1. Link the skills
 
-Open a terminal in the jstack source directory. You’ll need Node.js 22.18 or later and a filesystem that supports symbolic links. You can skip `npm install`.
+You’ll need Node.js 22.18 or later and a filesystem that supports symbolic links. You can skip `npm install`. If you already have jstack, open a terminal in its source directory. Otherwise, get a copy with Git.
+
+```sh
+git clone https://github.com/twhjames/jstack.git
+cd jstack
+```
 
 Run **one** command below. Replace `/path/to/project` with an existing project directory, or use `"$HOME"` to make the skills available across your projects.
 
@@ -52,7 +57,7 @@ You can start a feature without installing a browser skill. See [optional tools]
 
 ## 2. Check one answer
 
-Open a new agent session in the target project. Choose the command for your agent and add the prompt below. Cursor uses the same prefix as linked Claude Code.
+Open a new agent session in the target project. Send the prompt with your agent’s command at the start. Cursor uses the same prefix as linked Claude Code.
 
 **Codex** `$jstack-mode`　·　**Claude Code** `/jstack-mode`
 

@@ -2,6 +2,14 @@
 
 Results cover local runs on macOS arm64. Each section describes the build tested on that date.
 
+## Documentation and verification examples · 15 December 2026
+
+The site built 121 pages from the field guide, agent references, skills and playbooks. Local checks resolved internal links and section targets under a project URL. Chrome loaded every route at 320 and 1,280 CSS pixels without horizontal page overflow. These were emulated viewports.
+
+Three Playwright tests covered keyboard search, the retry diagram, copying commands, mobile navigation and theme persistence. In a disposable build, removing the Claude plugin namespace caused the copy test to fail on the actual clipboard value.
+
+For the [shipping exercise](../docs/guide/06-verify-a-change.md), a control that reused the pricing function missed the incorrect 550-cent charge at 500 g. The independent CLI check expected 275 cents and failed. The corrected implementation and a refactor passed all four cases. Reintroducing a boundary error made the check fail again.
+
 ## Review commands · 14 December 2026
 
 A temporary project started with the previous full installation. Running the combined installer again replaced only the two jstack-owned `code-review` links. Codex 0.172.0 listed `$jstack-review`. Claude Code 2.1.346 listed its native `/code-review` alongside the linked `/jstack-review` and, in a separate plugin session, `/jstack:jstack-review`. The native command’s description and built-in status matched a session without jstack. Each agent still discovered all 78 skills.

@@ -10,3 +10,7 @@ decisions.tsv
 .env.*
 
 /.jstack-native*/
+
+/dist/
+/playwright-report/
+/test-results/

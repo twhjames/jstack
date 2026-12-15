@@ -11,10 +11,15 @@
     "check": "node scripts/check-frontmatter.mjs && node scripts/validate.mjs",
     "test": "npm run check && node --test tests/*.test.mjs",
     "test:statechart": "node --disable-warning=ExperimentalWarning --test skills/statechart/scripts/test/*.test.ts",
-    "test:watch": "cd skills/jstack-mode/scripts && bun install --frozen-lockfile --ignore-scripts && bun test watch-pr && bun run typecheck"
+    "test:watch": "cd skills/jstack-mode/scripts && bun install --frozen-lockfile --ignore-scripts && bun test watch-pr && bun run typecheck",
+    "docs:build": "node scripts/site/build.mjs",
+    "test:docs": "playwright test --config scripts/site/playwright.config.mjs"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@playwright/test": "^1.66.0",
     "fast-check": "4.5.3",
+    "markdown-it": "^15.0.3",
     "yaml": "2.9.1"
   }
 }

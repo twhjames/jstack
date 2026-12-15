@@ -18,15 +18,19 @@ Start with [skill discovery and the first-run checks](docs/guide/09-improve-the-
 
 For a new installer target, add its settings in `scripts/adapters/`, import and register them in `scripts/native.mjs`, and update the usage text in `scripts/install.mjs`. The installer reads the registered adapters only. Check the directory and command prefix rules in `scripts/validate.mjs`. Test linking the router, linking all skills and removing them in a disposable project. Confirm that unrelated skills survive removal.
 
-## Field guide and GitHub Wiki
+## Documentation site
 
-Keep the [field guide](docs/README.md) in sync with user-facing changes. Update the [skill directory](docs/reference/skills.md), [principle index](skills/jstack-mode/references/principles.md) or [playbook directory](docs/reference/playbooks.md) when adding or renaming entries. Edit these files to change the GitHub Wiki.
+Keep the [field guide](docs/README.md) in sync with user-facing changes. Update the [skill directory](docs/reference/skills.md), [principle index](skills/jstack-mode/references/principles.md) or [playbook directory](docs/reference/playbooks.md) when adding or renaming entries. The [documentation site](https://twhjames.github.io/jstack/) reads these same files.
 
-Use `NN-short-title.md` in `docs/guide/` for chapters in reading order. Keep the guide home, chapter navigation and the list in `scripts/wiki.mjs` in sync. The sidebar uses each filename’s number. Wiki URLs use page titles so reordering chapters keeps links working.
+Use `NN-short-title.md` in `docs/guide/` for chapters in reading order. Update the guide home table and chapter navigation together. The site derives the sidebar from filenames and headings. Reordering chapters keeps URLs stable when you leave the slug unchanged.
 
 Keep shared installation steps and the first test prompt in [First run](docs/guide/01-first-run.md). Link to that chapter from the README and `docs/harness/`. Use the agent pages for command syntax, troubleshooting and plugin options. Put shared lookup pages in `docs/reference/`.
 
-To export the pages, sidebar and footer to a new directory, run `node scripts/wiki.mjs twhjames/jstack ../jstack-wiki`. The optional third argument sets the branch, tag or commit for links to the source. It defaults to `main`. Review the Markdown before publishing. The command runs locally and leaves Git untouched.
+After `npm ci --ignore-scripts`, run `npm run docs:build` and serve the result with `python3 -m http.server 4173 --bind 127.0.0.1 --directory dist`. Open [the local preview](http://127.0.0.1:4173/). The build replaces `dist/`. Keep generated pages out of Git.
+
+Run `npm run test:docs` with Chrome and Python 3 installed and port 4173 free. The tests start a local server. To check the deployed site, use `DOCS_URL=https://twhjames.github.io/jstack/ npm run test:docs`. The tests exercise search, prompt copying and mobile navigation without changing server data.
+
+After validation on `main`, GitHub Actions publishes the static site to Pages. Pull requests only run checks. Fork owners can enable Pages with GitHub Actions as the source and update the repository name in the workflow, source links and README.
 
 ## Check a change
 
@@ -54,9 +58,9 @@ Use private, ignored scratch space for reflection. Never commit raw transcripts,
 | `docs/guide/`, `docs/harness/` | Numbered tutorials and agent-specific reference pages |
 | `docs/reference/` | Skill and playbook directories, updates and removal |
 | `scripts/adapters/` | Installation settings for Codex, Claude Code and optional Cursor |
-| `scripts/` | Installation, packaging, wiki export and upstream review tools |
+| `scripts/` | Installation, packaging, documentation site and upstream review tools |
 | `tests/` | Integration tests, agent scenarios and the [validation record](tests/validation.md). Component tests live beside the scripts they exercise. |
 | `licenses/` | Copyright and license notices included in the plugin |
 | `upstream/` | Source versions, path indexes, [import decisions](upstream/inventory.md) and the [review guide](upstream/upstream.md) |
-| `.github/workflows/` | One validation workflow for changes to jstack |
+| `.github/workflows/` | Validation and Pages deployment in one workflow |
 | `.jstack-native/`, `node_modules/` | Generated plugin and local dependencies. Both are ignored by Git. |

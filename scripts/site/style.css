@@ -116,6 +116,7 @@ code{font: .875em/1.65 var(--mono);letter-spacing:0}
 .snippet select{color:var(--accent);font-weight:600}
 .snippet select option{background:var(--bg)}
 pre{overflow:auto;padding:18px 20px;color:var(--ink);line-height:1.5;tab-size:4}
+pre:focus-visible{outline-offset:-3px}
 pre:has(b[data-skill]){white-space:pre-wrap}
 pre b{color:var(--accent)}
 figure{text-align:center;font-size:14px;line-height:1.45;padding:24px 3%;background:var(--panel);border:1px solid var(--line);border-radius:13px;margin:24px 0}
@@ -180,7 +181,8 @@ html:has(dialog[open]),html.open{overflow:hidden}
   .mark{width:26px}
   .themes button{width:29px;height:30px}
   #find{width:38px;background:none;border:0;padding:0}
-  #find span,kbd{display:none}
+  #find span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  kbd{display:none}
   #find svg,#menu svg{width:21px;height:21px}
   main{padding-top:20px}
   .hero{display:block;padding:24px 20px 13px}

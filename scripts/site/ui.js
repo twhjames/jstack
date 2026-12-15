@@ -121,6 +121,15 @@ document.addEventListener("keydown", event => {
   }
 });
 
+// Give keyboard users a way to scroll wide samples without extra stops on desktop.
+const overflow = new ResizeObserver(entries => {
+  for (const {target} of entries) {
+    if (target.scrollWidth > target.clientWidth) target.tabIndex = 0;
+    else target.removeAttribute("tabindex");
+  }
+});
+all("pre, .table").forEach(element => overflow.observe(element));
+
 const outline = [...all("aside a")];
 if (outline.length) {
   function highlight() {

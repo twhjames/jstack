@@ -46,6 +46,12 @@ test("phone navigation works in both themes and remembers an override", async ({
   await expect(page.getByRole("heading",{level:1})).toHaveText("Claude Code");
   await expect(canvas).toHaveCSS("background-color","rgb(255, 255, 255)");
   await expect(page.getByRole("navigation")).toBeHidden();
+  await expect(page.getByRole("button",{name:"Search docs"})).toBeVisible();
+  const command = page.locator(".snippet").filter({hasText:"realpath .claude/skills/jstack-mode/SKILL.md"});
+  await command.getByRole("button").focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => command.locator("pre").evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
   await page.getByTitle("System theme").click();
   await expect(canvas).toHaveCSS("background-color","rgb(16, 22, 23)");
   await page.emulateMedia({colorScheme:"light"});

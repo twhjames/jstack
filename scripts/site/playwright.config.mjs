@@ -3,6 +3,7 @@ import { defineConfig } from "@playwright/test";
 // Use the installed Chrome on a laptop or GitHub's Ubuntu runner.
 const local = "http://127.0.0.1:4173/";
 export default defineConfig({
+  forbidOnly: Boolean(process.env.CI),
   testDir: "../../tests",
   testMatch: "docs.spec.mjs",
   use: {

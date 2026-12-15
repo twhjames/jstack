@@ -92,7 +92,7 @@ export function layout({ page, root, title, content, groups, headings, escape })
 <header><div class="bar">
   <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation">${icon("menu")}</button>
   <a class="brand" href="${root}">${mark}jstack<span>Docs</span></a>
-  <button id="find" aria-label="Search docs">${icon("search")}<span>Search docs</span><kbd>⌘ K</kbd></button>
+  <button id="find" aria-keyshortcuts="Meta+k Control+k">${icon("search")}<span>Search docs</span><kbd aria-hidden="true">⌘ K</kbd></button>
   <a class="github" href="${repo}">GitHub ${icon("external")}</a>
   <div class="themes" role="group" aria-label="Appearance">
     ${["light","dark","system"].map(name=>`<button title="${name[0].toUpperCase()+name.slice(1)} theme" data-mode="${name}">${icon(name)}</button>`).join("")}

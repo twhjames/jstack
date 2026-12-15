@@ -2,6 +2,24 @@
 
 Results cover local runs on macOS arm64. Each section describes the build tested on that date.
 
+## Full-stack trials · 15 December 2026
+
+The baseline was [969d2e8](https://github.com/twhjames/jstack/tree/969d2e8987f68e4d36bbf1733476ddea7dcef0cb). Fresh Codex and Claude Code sessions worked in separate synthetic projects. The [workflow probes](scenarios.md#full-stack-changes) describe the tasks. Of 45 assigned sessions, 40 produced usable results. Four hit usage limits and one could not write the requested files. This small pilot cannot establish parity between agents or with upstream.
+
+**Settings.** Eleven completed implementations passed an external check using an old SQLite store, a real process restart, two accounts and Chrome. Each also passed after a private method rename. Overwriting the failure message with “Saved” in a disposable copy made the external check fail on all eleven. The browser intercepted a rejected request before it reached the service.
+
+The applications’ own checks varied. Two of four baseline jstack runs caught the false message. An experimental Feature instruction asking for checks of accepted and rejected writes produced two clear catches in four runs, one miss and one inconclusive run. The latter repeatedly hit a connection reset even on unmodified code. Both agents read the experimental instruction. The other three implementations came from plain prompts on both hosts and a pinned pstack run on Claude Code. They served as context only. We kept the existing playbook.
+
+**Web design.** Each agent built a portfolio with jstack alone, with Impeccable and with Anthropic’s frontend-design. All six passed the search and destination checks at 320, 360 and 1,366 CSS pixels. We intercepted link activation before external navigation. A Claude reviewer compared anonymous screenshots and preferred the Impeccable example over jstack alone in both display orders for Codex. The choice flipped on Claude Code. One build per combination leaves the design skill optional.
+
+Four edits to an existing directory preserved its header, typography and open disclosure. In one copy, the checks caught a wrong link and a lost disclosure state separately at all three sizes. They passed after a private function rename.
+
+**Orders.** Both services preserved the original receipt and one ledger entry on retry after a restart. In one copy, rounding the discounted price per block instead of once per order made the 501 g and 1,001 g cases fail. Renaming the response helper kept all 15 checks green.
+
+**Native apps.** In an offscreen packaged macOS app, a stale save was visible on disk and after reopening in another process. On an iOS 18.5 simulator, replay after a lost acknowledgement produced two files under a new operation ID and one under a stable ID. The label alone looked identical. These last two runs used purpose-built fixtures and a local receiver. They establish what the checks detect, with no physical device or live provider involved.
+
+**This site.** A browser check rejects the first clipboard write and verifies the fallback selection, previous clipboard value and successful retry. In a disposable build, forcing “Copied” on rejection made that check fail.
+
 ## Documentation and verification examples · 15 December 2026
 
 The site built 121 pages from the field guide, agent references, skills and playbooks. Local checks resolved internal links and section targets under a project URL. Chrome loaded every route at 320 and 1,280 CSS pixels without horizontal page overflow. These were emulated viewports.

@@ -61,4 +61,21 @@ missing, report the gap. Keep changes local.
 
 For an open design question, use the [Prototype playbook](../../skills/jstack-mode/playbooks/prototype.md) first. Compare two ways to show expiry on a narrow screen. Can a customer tell which price applies and how to request a new quote? Bring the chosen behavior into the feature and [verify it end to end](06-verify-a-change.md#end-to-end-checks).
 
+## Decide what the interface can change
+
+**New product.** Give the agent real content, an audience and a task. For a portfolio, ask for two ways to find a project and open it on a phone. Check that both work with a keyboard and reduced motion before picking the visual direction. Try an [optional design skill](../reference/skills.md#optional-tools) on the same brief if you want another perspective.
+
+**Existing product.** Point to a representative screen and name what must survive. A new feature can use the current components, spacing and navigation. If the project has no design document, inspect the running interface first.
+
+**Codex** `$jstack-mode`　·　**Claude Code** `/jstack-mode`
+
+```text
+Add project search to Work. Match titles as I type, ignoring case
+and surrounding spaces. Announce an empty result. Keep the current
+styles, links and expanded notes. Show that keyboard users can clear
+the search and get back to the same project on a narrow screen.
+```
+
+**Rebuild.** Decide separately which content, URLs and interactions must survive and which visual choices are open. Check the old destinations against the new site before publishing.
+
 [← 03 · Understand the code](03-understand-the-code.md)　·　[05 · Fix a bug →](05-fix-a-bug.md)

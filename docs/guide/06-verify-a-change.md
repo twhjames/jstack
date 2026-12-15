@@ -58,6 +58,32 @@ In an isolated copy, allow checkout at exactly 10:10. The second case should cat
 
 **Before release**, run critical journeys against a clean test environment. Isolate test accounts and orders, keep redacted failure evidence and investigate flaky retries. **After deployment**, use approved, non-destructive smoke checks such as opening a public project page. Keep fault injection, test charges and destructive resets out of production.
 
+## Catch a false success
+
+A settings page can say “Saved” even when the service rejected an update. Searching the HTML for an error message misses that bug if a later step overwrites it. Exercise the same action twice with different outcomes.
+
+**Codex** `$jstack-mode`　·　**Claude Code** `/jstack-mode`
+
+```text
+Use two disposable accounts with compact view off. Save it for Ada
+and restart the service. Read both accounts through a fresh client.
+Turn compact view off for Ada. Reject this save before it writes.
+Check the message she sees and read both accounts again. Allow the
+retry and check both accounts. Leave one repeatable command.
+```
+
+| Step | What Ada sees | Fresh read of Ada / Ben |
+| --- | --- | --- |
+| Save “on” and reopen | Compact view is on | On / Off |
+| Reject “off” before writing | Visible failure and a way to retry | On / Off |
+| Allow the retry and reopen | Compact view is off | Off / Off |
+
+In a disposable copy, make the page always report success after the request finishes. The check should fail on the message even though the stored value is correct. Restore the page, rename a private helper and rerun. An unrelated connection error leaves this question open.
+
+A lost response is different. The server might have saved the change. Check the final state before claiming it failed. For a retried upload or payment, count completed effects for that operation.
+
+See [the field guide’s own browser checks](../../tests/docs.spec.mjs) for a smaller example. They reject one clipboard write, inspect the selection and clipboard, then retry successfully.
+
 ## Make the check reusable
 
 **Codex** `$jstack-mode`　·　**Claude Code** `/jstack-mode`

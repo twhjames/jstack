@@ -101,7 +101,7 @@ Start with the project's existing tools. jstack's installer links skills. Each a
 
 | Goal | Start with | Add when needed |
 | --- | --- | --- |
-| Choose a layout | Use the [Prototype playbook](playbooks.md) to compare designs with real content. | For recurring design critique, try [Impeccable](https://impeccable.style/docs) in one project. Keep its design decisions with the product. |
+| Choose a layout | Use the [Prototype playbook](playbooks.md) to compare designs with real content. | For a second opinion, try [Impeccable](https://impeccable.style/docs) on the same brief in one project. [Set the boundaries](../guide/04-design-a-feature.md#decide-what-the-interface-can-change) before changing an existing design. |
 | Explore a web flow | Use [Codex browser access](https://developers.openai.com/codex/app/browser) or [Claude Code with Chrome](https://code.claude.com/docs/en/chrome) when available. | [Playwright CLI](https://github.com/microsoft/playwright-cli) gives an agent a scriptable browser. Its skill is optional. |
 | Protect a release | Run the application's existing tests. | For a new web suite, [Playwright Test](https://playwright.dev/docs/intro) provides assertions and a runner for local and CI use. It works without the separate agent CLI or skill. |
 
